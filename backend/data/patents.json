@@ -1,0 +1,20 @@
+[
+  {
+    "id": "LOCAL-001",
+    "title": "AI based energy optimization system",
+    "abstract": "A system using sensors, machine learning prediction and adaptive control for real-time energy optimization.",
+    "claims": "A system comprising sensors, a processor, a prediction model and an adaptive controller."
+  },
+  {
+    "id": "LOCAL-002",
+    "title": "Intelligent sensor monitoring and prediction",
+    "abstract": "A sensor network collects data and a machine learning processor predicts system conditions and generates alerts.",
+    "claims": "A monitoring system comprising a sensor network and a machine learning processor."
+  },
+  {
+    "id": "LOCAL-003",
+    "title": "Distributed optimization with feedback control",
+    "abstract": "A distributed processing architecture performs optimization and feedback control using connected devices.",
+    "claims": "A distributed processing system comprising connected devices and a feedback controller."
+  }
+]

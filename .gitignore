@@ -8,3 +8,5 @@ dist/
 backend/uploads/*
 !backend/uploads/.gitkeep
 backend/reports/*.pdf
+
+backend/data/scrape_cache.json

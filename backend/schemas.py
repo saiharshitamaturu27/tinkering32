@@ -20,6 +20,7 @@ class SocialAuthRequest(BaseModel):
     name: str
     role: Optional[str] = "user"
     avatar_url: Optional[str] = None
+    organization: Optional[str] = None
 
 class InventionCreate(BaseModel):
     title: str = Field(min_length=2, max_length=255)

@@ -97,7 +97,7 @@ def login(email: str, password: str, role: str = None, db: Session = None):
         if close_db:
             db.close()
 
-def social_auth(provider: str, email: str, name: str, role: str = "user", avatar_url: str = None, db: Session = None):
+def social_auth(provider: str, email: str, name: str, role: str = "user", avatar_url: str = None, organization: str = "", db: Session = None):
     """
     Handles authentication via Google, GitHub, or LinkedIn.
     If the user already exists, logs them in.
@@ -117,21 +117,25 @@ def social_auth(provider: str, email: str, name: str, role: str = "user", avatar
             # Generate random password hash for social login
             random_pw = uuid.uuid4().hex + uuid.uuid4().hex
             user = User(
-                name=name.strip(),
+                name=name.strip() if name and name.strip() else norm_email.split("@")[0].capitalize(),
                 email=norm_email,
                 password_hash=hash_password(random_pw),
                 role=norm_role,
                 auth_provider=norm_provider,
-                organization=""
+                organization=organization.strip() if organization else ""
             )
             db.add(user)
             db.commit()
             db.refresh(user)
         else:
-            # Update provider tag if local
-            if user.auth_provider == "local":
+            # Update provider tag and name if updated
+            if name and name.strip() and user.name != name.strip():
+                user.name = name.strip()
+            if organization and organization.strip() and not user.organization:
+                user.organization = organization.strip()
+            if user.auth_provider == "local" or not user.auth_provider:
                 user.auth_provider = norm_provider
-                db.commit()
+            db.commit()
 
         token = create_token(user.id, role=user.role or "user", email=user.email)
         return {

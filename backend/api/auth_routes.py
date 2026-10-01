@@ -55,7 +55,8 @@ def social_login_route(data: SocialAuthRequest):
             email=data.email,
             name=data.name,
             role=data.role or "user",
-            avatar_url=data.avatar_url
+            avatar_url=data.avatar_url,
+            organization=getattr(data, "organization", "") or ""
         )
         return user_session
     except ValueError as exc:

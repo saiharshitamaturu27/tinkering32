@@ -30,11 +30,21 @@ app.add_middleware(
 )
 
 
-# ---------------- DATABASE ----------------
+# ---------------- DATABASE & PRE-WARMING ----------------
 
 @app.on_event("startup")
 def startup():
+    import threading
     init_db()
+
+    def _async_prewarm():
+        try:
+            from backend.analysis.prior_art import precompute_patent_vectors
+            precompute_patent_vectors()
+        except Exception:
+            pass
+
+    threading.Thread(target=_async_prewarm, daemon=True).start()
 
 
 # ---------------- ROOT ----------------

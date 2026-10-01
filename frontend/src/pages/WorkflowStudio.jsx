@@ -9,6 +9,7 @@ import ClosedLoopOptimizer from "../components/workflow/ClosedLoopOptimizer";
 import PatentLandscape from "../components/workflow/PatentLandscape";
 import DraftingStudio from "../components/workflow/DraftingStudio";
 import PatentScraperWidget from "../components/workflow/PatentScraperWidget";
+import FolderArchitectureGuide from "../components/workflow/FolderArchitectureGuide";
 
 export default function WorkflowStudio() {
   const navigate = useNavigate();
@@ -139,7 +140,14 @@ export default function WorkflowStudio() {
               onClick={() => setActiveTab("scraper")}
             >
               <span>🌐</span>
-              <span>Web Scraper (Google/EPO)</span>
+              <span>Web Scraper (Domain/Patent)</span>
+            </button>
+            <button
+              className={`mode-btn ${activeTab === "guide" ? "active" : ""}`}
+              onClick={() => setActiveTab("guide")}
+            >
+              <span>📁</span>
+              <span>Folder & Architecture Guide</span>
             </button>
           </div>
         </header>
@@ -309,6 +317,13 @@ export default function WorkflowStudio() {
         {activeTab === "scraper" && (
           <div className="tab-pane-content">
             <PatentScraperWidget onPatentScraped={handlePatentScraped} />
+          </div>
+        )}
+
+        {/* View Mode 4: Folder & Architecture Guide */}
+        {activeTab === "guide" && (
+          <div className="tab-pane-content">
+            <FolderArchitectureGuide />
           </div>
         )}
 

@@ -34,7 +34,13 @@ export default function Report() {
     <div className="app-layout">
       <aside className="sidebar no-print">
         <div className="sidebar-brand">
-          <div className="brand-icon">P</div>
+          <div className="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
           <span>PatentAI</span>
         </div>
 
@@ -83,7 +89,13 @@ export default function Report() {
 
         <section className="report-cover">
           <div className="report-logo">
-            <div className="brand-icon">P</div>
+            <div className="brand-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M12 2L2 7l10 5 10-5-10-5z" />
+                <path d="M2 17l10 5 10-5" />
+                <path d="M2 12l10 5 10-5" />
+              </svg>
+            </div>
             <span>PatentAI</span>
           </div>
 

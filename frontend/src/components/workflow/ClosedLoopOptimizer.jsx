@@ -68,7 +68,7 @@ export default function ClosedLoopOptimizer({ onOptimizationComplete }) {
           <p>Closed-loop feedback: tweak features, recheck art, and iterate until novelty reaches patentability threshold.</p>
         </div>
         <div className="iteration-badge">
-          Iteration #{iteration} • Score: <strong style={{ color: isSatisfactory ? "#10b981" : "#f59e0b" }}>{currentScore}/100</strong>
+          Iteration #{iteration} • Score: <strong style={{ color: isSatisfactory ? "#facc15" : "#f97316" }}>{currentScore}/100</strong>
         </div>
       </div>
 
@@ -103,7 +103,7 @@ export default function ClosedLoopOptimizer({ onOptimizationComplete }) {
               >
                 <div className="tweak-top">
                   <span className="tweak-category">{tweak.category}</span>
-                  <span className="tweak-boost">+{tweak.scoreBoost}% Novelty</span>
+                  <span className="tweak-boost" style={{ color: "#facc15", fontWeight: "800" }}>+{tweak.scoreBoost}% Novelty</span>
                 </div>
                 <h5>{tweak.title}</h5>
                 <p>{tweak.description}</p>
@@ -121,7 +121,7 @@ export default function ClosedLoopOptimizer({ onOptimizationComplete }) {
       <div className="sandbox-footer">
         <div className="sandbox-summary">
           <span>Current Novelty Status: </span>
-          <strong style={{ color: isSatisfactory ? "#10b981" : "#ef4444" }}>
+          <strong style={{ color: isSatisfactory ? "#facc15" : "#ec4899" }}>
             {isSatisfactory ? "Patentable (Threshold Exceeded)" : "Vulnerable to Obviousness Rejections"}
           </strong>
         </div>

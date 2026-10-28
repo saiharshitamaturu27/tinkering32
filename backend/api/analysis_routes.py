@@ -36,6 +36,15 @@ def run_analysis(inv):
         })
     score = overall_score(novelty["score"], feature_scores)
 
+    try:
+        from ..similarity.feature_similarity import generate_feature_overlap_matrix
+        from ..analysis.patentability import generate_improvement_suggestions
+        feature_matrix = generate_feature_overlap_matrix(features, patents)
+        improvements = generate_improvement_suggestions(feature_matrix, {"title": inv.title})
+    except Exception:
+        feature_matrix = {"matrix": [], "patent_breakdown": [], "summary": {}}
+        improvements = {"actionable_suggestions": [], "recommended_new_claims": []}
+
     return {
         "invention_id": inv.id,
         "title": inv.title,
@@ -45,6 +54,8 @@ def run_analysis(inv):
         "claims": claims_analysis,
         "similar_patents": patents,
         "document_comparison": compare_documents(docs),
+        "feature_overlap": feature_matrix,
+        "improvements": improvements,
         "novelty": novelty,
         "novelty_gap": gaps,
         "inventive_step": inventive,

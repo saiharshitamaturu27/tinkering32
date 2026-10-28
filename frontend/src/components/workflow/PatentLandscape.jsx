@@ -4,11 +4,11 @@ export default function PatentLandscape() {
   const [activeTab, setActiveTab] = useState("competitors");
 
   const competitors = [
-    { name: "CATL", count: 142, share: 34, color: "#3b82f6" },
-    { name: "Samsung SDI", count: 98, share: 23, color: "#8b5cf6" },
+    { name: "CATL", count: 142, share: 34, color: "#facc15" },
+    { name: "Samsung SDI", count: 98, share: 23, color: "#f97316" },
     { name: "LG Energy Solution", count: 76, share: 18, color: "#ec4899" },
-    { name: "Tesla Inc", count: 64, share: 15, color: "#f59e0b" },
-    { name: "QuantumScape", count: 42, share: 10, color: "#10b981" }
+    { name: "Tesla Inc", count: 64, share: 15, color: "#ff2a85" },
+    { name: "QuantumScape", count: 42, share: 10, color: "#38bdf8" }
   ];
 
   const timelineYears = [
@@ -20,10 +20,10 @@ export default function PatentLandscape() {
   ];
 
   const clusters = [
-    { name: "Solid Polymer Electrolytes", density: "High Density (Crowded)", size: 85, color: "#ef4444" },
-    { name: "Sulfide Glass Solid States", density: "Moderate Density", size: 62, color: "#f59e0b" },
-    { name: "Magnetically Aligned 2D Sheets", density: "White Space (Opportunity)", size: 18, color: "#10b981" },
-    { name: "Cobalt-Free Cathode Matching", density: "Emerging Cluster", size: 44, color: "#3b82f6" }
+    { name: "Solid Polymer Electrolytes", density: "High Density (Crowded)", size: 85, color: "#ec4899" },
+    { name: "Sulfide Glass Solid States", density: "Moderate Density", size: 62, color: "#f97316" },
+    { name: "Magnetically Aligned 2D Sheets", density: "White Space (Opportunity)", size: 18, color: "#facc15" },
+    { name: "Cobalt-Free Cathode Matching", density: "Emerging Cluster", size: 44, color: "#38bdf8" }
   ];
 
   return (

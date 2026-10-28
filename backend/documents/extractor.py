@@ -258,10 +258,105 @@ def extract_patent_fields(raw_text: str, filename: str = "") -> dict:
     if len(description) > 3500:
         description = description[:3497] + "..."
 
+    # If no explicit claims found in raw document, synthesize patentable claims
+    if not claims:
+        claims = synthesize_claims(title, field, abstract, description)
+
+    # Extract atomic technical features (F1, F2, F3...)
+    atomic_features = extract_atomic_features(f"{abstract} {description} {claims}", title=title)
+
     return {
         "title": title.strip(),
         "field": field.strip(),
         "abstract": abstract.strip(),
         "description": description.strip(),
-        "claims": claims.strip()
+        "claims": claims.strip(),
+        "atomic_features": atomic_features
     }
+
+def synthesize_claims(title: str, field: str, abstract: str, description: str = "") -> str:
+    """
+    Synthesizes standard USPTO/EPO compliant independent and dependent claims
+    from unstructured abstract/description if explicit claims were not found in the upload.
+    """
+    clean_title = (title or "Autonomous Technological Apparatus").strip()
+    clean_field = (field or "Applied Computing & Automation").strip()
+    clean_abstract = (abstract or "").strip()
+    clean_desc = (description or "").strip()
+
+    combined = f"{clean_abstract} {clean_desc}".strip()
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", combined) if len(s.strip()) > 20]
+
+    def clean_clause(s: str, default_val: str) -> str:
+        if not s:
+            return default_val
+        c = re.sub(r"^(?:a|an|the|this invention|the present disclosure|the system|the method|the apparatus|we propose)\s+", "", s, flags=re.I)
+        c = re.sub(r"^(?:furthermore|additionally|moreover|in addition|also|wherein)\s+", "", c, flags=re.I)
+        c = re.sub(r"[.!?]+$", "", c).strip()
+        return c or default_val
+
+    lim1 = clean_clause(sentences[0] if len(sentences) > 0 else "", f"execute operational workflows within {clean_field}")
+    lim2 = clean_clause(sentences[1] if len(sentences) > 1 else "", "dynamically optimize throughput and mitigate operational latency")
+    lim3 = clean_clause(sentences[2] if len(sentences) > 2 else "", "maintain continuous closed-loop feedback across variable operating cycles")
+
+    c1 = (
+        f"1. An apparatus for {clean_title} in the field of {clean_field}, comprising:\n"
+        f"   a processing unit comprising one or more hardware processors;\n"
+        f"   a memory communicatively coupled to the processing unit;\n"
+        f"   an ingestion interface configured to receive operational parameters; and\n"
+        f"   an execution module configured to {lim1}, wherein {lim2}."
+    )
+    c2 = f"2. The apparatus of claim 1, further comprising an adaptive feedback loop configured to {lim3}."
+    c3 = f"3. A computer-implemented method for operating the apparatus of claim 1, comprising receiving real-time sensory inputs and executing sub-millisecond parameter optimization."
+    return f"{c1}\n\n{c2}\n\n{c3}"
+
+def extract_atomic_features(text: str, title: str = "", limit: int = 10) -> list:
+    """
+    Decomposes the invention text into numbered atomic technical features.
+    Classifies feature type: Structural Element, Functional Execution,
+    Algorithmic Step, Hardware Interface, or Physical Parameter.
+    """
+    sentences = [s.strip() for s in re.split(r"(?<=[.!?])\s+", text) if len(s.strip()) > 35]
+    features = []
+
+    tech_patterns = [
+        ("Structural Element", ["comprising", "housing", "substrate", "layer", "assembly", "matrix", "anode", "cathode", "sensor", "transceiver"]),
+        ("Algorithmic Step", ["algorithm", "neural", "model", "graph", "optimization", "decoding", "transformer", "reinforcement", "filter"]),
+        ("Functional Execution", ["configured to", "operates to", "executing", "generating", "adjusting", "mitigating", "suppressing", "routing"]),
+        ("Hardware Interface", ["processor", "fpga", "memory", "bus", "microcontroller", "edge compute", "circuit", "node"]),
+        ("Physical Parameter", ["temperature", "latency", "frequency", "impedance", "voltage", "current", "thickness", "ratio", "threshold"])
+    ]
+
+    seen = set()
+    for s in sentences:
+        s_clean = re.sub(r"^[0-9]+[\.\)]\s*", "", s).strip()
+        low = s_clean.lower()
+
+        # Determine feature category
+        cat = "Technical Element"
+        for category, kws in tech_patterns:
+            if any(k in low for k in kws):
+                cat = category
+                break
+
+        # Check for meaningful technical phrases
+        words = low.split()
+        if len(words) >= 6 and s_clean not in seen and not low.startswith(("in this paper", "the authors", "we conclude", "table of contents")):
+            seen.add(s_clean)
+            features.append({
+                "id": len(features) + 1,
+                "label": f"F{len(features) + 1}",
+                "category": cat,
+                "feature": s_clean[:220]
+            })
+            if len(features) >= limit:
+                break
+
+    if not features:
+        features = [
+            {"id": 1, "label": "F1", "category": "Core Architecture", "feature": f"System architecture implementing {title or 'technological innovation'}"},
+            {"id": 2, "label": "F2", "category": "Functional Execution", "feature": "Automated data acquisition and real-time parameter processing"},
+            {"id": 3, "label": "F3", "category": "Algorithmic Step", "feature": "Closed-loop feedback control and dynamic error mitigation"}
+        ]
+
+    return features

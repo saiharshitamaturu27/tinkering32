@@ -287,7 +287,7 @@ export default function SocialAuthModal({
               <label>Your Full Name *</label>
               <input
                 type="text"
-                placeholder="e.g. Dr. Harshita Sharma"
+                placeholder="e.g. Dr. Alex Mercer"
                 value={name}
                 onChange={(e) => setName(e.target.value)}
                 required

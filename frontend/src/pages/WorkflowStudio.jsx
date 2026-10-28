@@ -85,8 +85,9 @@ export default function WorkflowStudio() {
             <div
               className="avatar"
               style={{
-                backgroundColor: userRole === "admin" ? "#d97706" : "#2563eb",
-                color: "#ffffff"
+                background: userRole === "admin" ? "linear-gradient(135deg, #ec4899, #f97316)" : "linear-gradient(135deg, #f97316, #facc15)",
+                color: "#070a12",
+                fontWeight: "900"
               }}
             >
               {userName.charAt(0).toUpperCase()}
@@ -98,10 +99,11 @@ export default function WorkflowStudio() {
                   style={{
                     fontSize: "10px",
                     fontWeight: "800",
-                    padding: "2px 6px",
+                    padding: "2px 8px",
                     borderRadius: "4px",
-                    background: userRole === "admin" ? "#fef3c7" : "#dbeafe",
-                    color: userRole === "admin" ? "#b45309" : "#1d4ed8"
+                    background: userRole === "admin" ? "rgba(236, 72, 153, 0.2)" : "rgba(250, 204, 21, 0.2)",
+                    color: userRole === "admin" ? "#ec4899" : "#facc15",
+                    border: userRole === "admin" ? "1px solid rgba(236, 72, 153, 0.4)" : "1px solid rgba(250, 204, 21, 0.4)"
                   }}
                 >
                   {userRole.toUpperCase()}

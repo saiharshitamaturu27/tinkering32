@@ -5,13 +5,13 @@ export default function KnowledgeGraph({ invention }) {
   const [filterType, setFilterType] = useState("all");
 
   const nodes = [
-    { id: "n1", label: "Electrolyte Matrix", type: "component", color: "#8b5cf6", x: 260, y: 150, description: "Solid-state polymer substrate facilitating stable Li+ transport without flammable solvents." },
-    { id: "n2", label: "Graphene Channels", type: "component", color: "#8b5cf6", x: 120, y: 80, description: "Self-aligning 2D carbon channels oriented along ionic conduction trajectories." },
-    { id: "n3", label: "Lithium Anode", type: "component", color: "#8b5cf6", x: 100, y: 220, description: "High-capacity lithium metal electrode with nanoscale interfacial coating." },
-    { id: "n4", label: "Ionic Transference", type: "function", color: "#10b981", x: 400, y: 90, description: "Conduction mechanism ensuring transference number tLi+ > 0.85 at ambient temperature." },
-    { id: "n5", label: "Dendrite Suppression", type: "function", color: "#10b981", x: 240, y: 270, description: "Mechanical suppression of needle-like lithium projections up to 10 mA/cm²." },
-    { id: "n6", label: "Thermal Stability", type: "function", color: "#10b981", x: 420, y: 230, description: "Endothermic heat dissipation keeping localized hotspots below 120°C." },
-    { id: "n7", label: "Magnetic Alignment", type: "relationship", color: "#f59e0b", x: 180, y: 30, description: "Processing technique applying 0.8T field during polymerization." }
+    { id: "n1", label: "Electrolyte Matrix", type: "component", color: "#ec4899", x: 260, y: 150, description: "Solid-state polymer substrate facilitating stable Li+ transport without flammable solvents." },
+    { id: "n2", label: "Graphene Channels", type: "component", color: "#ec4899", x: 120, y: 80, description: "Self-aligning 2D carbon channels oriented along ionic conduction trajectories." },
+    { id: "n3", label: "Lithium Anode", type: "component", color: "#ec4899", x: 100, y: 220, description: "High-capacity lithium metal electrode with nanoscale interfacial coating." },
+    { id: "n4", label: "Ionic Transference", type: "function", color: "#facc15", x: 400, y: 90, description: "Conduction mechanism ensuring transference number tLi+ > 0.85 at ambient temperature." },
+    { id: "n5", label: "Dendrite Suppression", type: "function", color: "#facc15", x: 240, y: 270, description: "Mechanical suppression of needle-like lithium projections up to 10 mA/cm²." },
+    { id: "n6", label: "Thermal Stability", type: "function", color: "#facc15", x: 420, y: 230, description: "Endothermic heat dissipation keeping localized hotspots below 120°C." },
+    { id: "n7", label: "Magnetic Alignment", type: "relationship", color: "#f97316", x: 180, y: 30, description: "Processing technique applying 0.8T field during polymerization." }
   ];
 
   const edges = [
@@ -148,9 +148,9 @@ export default function KnowledgeGraph({ invention }) {
           </svg>
 
           <div className="kg-legend">
-            <span><span className="legend-dot" style={{ backgroundColor: "#8b5cf6" }}></span> Component Nodes</span>
-            <span><span className="legend-dot" style={{ backgroundColor: "#10b981" }}></span> Function Nodes</span>
-            <span><span className="legend-dot" style={{ backgroundColor: "#f59e0b" }}></span> Process Edges</span>
+            <span><span className="legend-dot" style={{ backgroundColor: "#ec4899" }}></span> Component Nodes</span>
+            <span><span className="legend-dot" style={{ backgroundColor: "#facc15" }}></span> Function Nodes</span>
+            <span><span className="legend-dot" style={{ backgroundColor: "#f97316" }}></span> Process Edges</span>
           </div>
         </div>
 

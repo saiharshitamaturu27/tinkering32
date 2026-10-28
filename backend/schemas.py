@@ -28,4 +28,4 @@ class InventionCreate(BaseModel):
 
 class AssistantRequest(BaseModel):
     question: str = Field(min_length=1, max_length=2000)
-    invention_id: int
+    invention_id: Optional[int] = None
